@@ -1,0 +1,25 @@
+browser-probe
+
+This project contains a modified version of skills/webapp-testing/
+(SKILL.md, scripts/with_server.py, examples/*.py) from
+https://github.com/anthropics/skills, Copyright 2026 Anthropic, PBC,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified by Rayen Kamta / GeeksDoByte (Rayen@geeksdobyte.com), 2026.
+
+Changes: renamed to browser-probe; rewrote SKILL.md as a four-step routine
+(get a URL, probe, script the check, report) with a situation table in place
+of the decision tree; replaced the three example scripts (element discovery,
+console logging, static HTML) with one reusable scripts/probe.py that lists
+buttons, links and form fields with suggested selectors, console errors,
+uncaught exceptions, failed and 4xx/5xx requests, and saves a screenshot;
+rewrote scripts/with_server.py as scripts/serve.py, which now runs each server
+in its own process group so "cd x && npm run dev" children are stopped too,
+fails fast with the server's output if a server exits during startup, checks
+IPv4 and IPv6 localhost, and raises the default timeout to 60s; replaced
+"always wait for networkidle" with waiting for a specific element via
+expect()/wait_for(), keeping networkidle as a fallback; added user-facing
+locator priority (role, label, text, test id, CSS) and an "assert, don't just
+act" rule that treats console errors as failures; added a reporting step;
+removed the "don't read the script source" warning and the reference-file
+list.
